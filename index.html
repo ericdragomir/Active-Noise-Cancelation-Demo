@@ -8,16 +8,10 @@
 </head>
 <body>
 <header>
-  <h1>One adaptive LMS engine, two worlds</h1>
-  <p>The same algorithm removes engine noise from earbuds and a jammer from a radar return.</p>
-  <nav class="tabs">
-    <button class="tab active" data-m="1">Mode 1: Acoustic (earbuds)</button>
-    <button class="tab" data-m="2">Mode 2: Radar sidelobe canceller</button>
-  </nav>
+  <h1>Adaptive LMS noise canceller</h1>
 </header>
 
 <main>
-<!-- ============ MODE 1 ============ -->
 <section id="m1">
   <div class="card ctl">
     <button id="start">Start audio</button>
@@ -25,7 +19,7 @@
     <label>Latency Δt <input id="lat" type="range" min="0" max="5" step="0.05" value="0"><b id="latv">0.00 ms</b></label>
     <button id="brk">Break it (Δt = 2 ms)</button>
     <label><input type="checkbox" id="mic" disabled> Use microphone as wanted signal</label>
-    <small class="note">Audio starts after you click. Use headphones, especially with the microphone.</small>
+    <small class="note">Use headphones.</small>
   </div>
   <div class="kpis">
     <div class="kpi"><span>Noise reduction</span><b id="red">0.0 dB</b></div>
@@ -36,40 +30,9 @@
     <div class="card"><h2>Waveform, last 50 ms <span class="lg"><i style="background:var(--bef)"></i>Raw<i style="background:var(--aft)"></i>After LMS</span></h2><canvas id="cWave"></canvas></div>
     <div class="card"><h2>FFT spectrum, dB <span class="lg"><i style="background:var(--bef)"></i>Raw<i style="background:var(--aft)"></i>After LMS</span></h2><canvas id="cSpec"></canvas></div>
   </div>
-  <p class="note">The reference microphone hears the engine; the filter learns the path to your ear and subtracts it. Once the latency exceeds the 0.5 ms acoustic path, the filter would have to predict the future, so the reduction drops sharply (about 20 dB up to 0.5 ms, about 3 dB at 1 ms). This is a digital adaptive noise canceller; real earbuds also compensate the speaker-to-ear path (FxLMS). ANC OFF bypasses and clears the filter, so switching it on shows the adaptation from zero.</p>
+  <p class="note">If the latency is longer than the 0.5 ms acoustic path, the filter would have to predict the future and the reduction collapses. Turning ANC off clears the filter, so turning it back on shows it adapting from zero.</p>
 </section>
 
-<!-- ============ MODE 2 ============ -->
-<section id="m2" class="hide">
-  <div class="card ctl">
-    <button id="rOn">Canceller: OFF</button>
-    <label>Jammer power <input id="rJsr" type="range" min="10" max="40" value="30"><b id="rJv">30 dB</b></label>
-  </div>
-  <div class="kpis">
-    <div class="kpi"><span>Peak SINR before</span><b id="sIn">0 dB</b></div>
-    <div class="kpi"><span>Peak SINR after</span><b id="sOut">0 dB</b></div>
-    <div class="kpi"><span>SINR improvement</span><b id="sImp">0 dB</b></div>
-    <div class="kpi"><span>Target</span><b id="det">Hidden</b></div>
-  </div>
-  <div class="grid2">
-    <div class="card"><h2>Main channel (before)</h2><canvas id="cR1"></canvas></div>
-    <div class="card"><h2>After auxiliary canceller</h2><canvas id="cR2"></canvas></div>
-  </div>
-  <div class="card"><h2>Fast-time spectrum, dB <span class="lg"><i style="background:var(--bef)"></i>Before<i style="background:var(--aft)"></i>After</span></h2><canvas id="cR3"></canvas></div>
-  <p class="note">The auxiliary antenna hears the jammer but not the target. The canceller learns its gain and delay and subtracts it from the main channel. Switch it on to watch it adapt, and use the slider to bury the target deeper. Peak SINR = target peak power ÷ mean interference power per range bin; the range plot shows a 3-bin peak hold with the detection threshold as the dashed line.</p>
-</section>
-
-<!-- ============ TAKEAWAYS ============ -->
-<section class="card">
-  <h2>Beyond the demo</h2>
-  <p>The same principle powers civilian telecoms, for example in-band full-duplex 5G/6G radios that cancel their own outgoing transmission.</p>
-  <div class="laws">
-    <div><b>Reference correlation</b><br>The canceller needs a reference that is correlated with the interference.</div>
-    <div><b>Phase and amplitude precision</b><br>Timing and gain errors (like Δt) limit how deep the null can be.</div>
-    <div><b>Real-time adaptability</b><br>Weights track a changing environment sample by sample.</div>
-  </div>
-  <p class="note">Course link: time vs. frequency domain (FFT), SNR/SINR improvement in dB.</p>
-</section>
 </main>
 <script src="app.js"></script>
 </body>

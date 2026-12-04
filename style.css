@@ -6,11 +6,10 @@ header{padding-bottom:0}
 h1{font-size:1.6rem;margin:0 0 4px;letter-spacing:-.01em}
 header p{color:var(--mute);margin:0 0 16px}
 h2{font-size:.95rem;margin:0 0 10px;color:var(--mute);font-weight:600}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}
 button,select{font:inherit;color:var(--tx);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
 button:hover,select:hover{border-color:var(--aft)}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--aft);outline-offset:2px}
-.tab.active,button.on{background:var(--aft);color:#04202b;border-color:var(--aft);font-weight:600}
+button.on{background:var(--aft);color:#04202b;border-color:var(--aft);font-weight:600}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
 .ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .ctl label{display:flex;gap:8px;align-items:center;color:var(--mute)}
@@ -25,7 +24,4 @@ canvas{width:100%;height:230px;display:block}
 .lg{float:right;font-weight:400;font-size:.82rem}
 .lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 5px 0 12px}
 .note{color:var(--mute);font-size:.88rem;max-width:80ch}
-.laws{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
-.laws div{border-left:3px solid var(--aft);padding-left:10px}
-.hide{display:none}
 .good{color:var(--ok)}.badc{color:var(--bad)}
